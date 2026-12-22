@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Python · Java · Go — Arun Prakash</title>
+  <meta name="description" content="What I have built in Python, Go, and Java: FastAPI services, AI agents, event-driven Go Lambdas, and enterprise Java backends.">
+  <link rel="preconnect" href="https://fonts.bunny.net">
+  <link href="https://fonts.bunny.net/css?family=hanken-grotesk:400,500,600|jetbrains-mono:400,500" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="page-coding">
+  <div class="bg-glow" aria-hidden="true"></div>
+  <header>
+    <div class="shell bar">
+      <a class="brand" href="/">Arun Prakash</a>
+      <nav>
+        <a href="/">Home</a>
+        <a href="/platform">Cloud &amp; DevOps</a>
+        <a href="/ai-infra">AI</a>
+        <a href="/kubernetes">Kubernetes</a>
+        <a class="active" href="/coding">Code</a>
+        <a href="/reliability">Reliability</a>
+        <a href="/about">About</a>
+      </nav>
+      <a class="nav-cta" href="mailto:arunr7787@gmail.com">Get in touch</a>
+    </div>
+  </header>
+
+  <main class="shell page">
+    <p class="eyebrow">Python · Go · Java</p>
+    <h1>What I have built in code</h1>
+    <p class="hero-lead">
+      Platform and AI work is software work. These are the systems I wrote
+      myself: Python for services and AI, Go for platform tooling and
+      event-driven glue, and Java from eight years of backend engineering.
+    </p>
+
+    <section class="detail story">
+      <p class="eyebrow">Python</p>
+      <h2>Services, AI agents, automation</h2>
+      <article class="job">
+        <p class="when">2026</p>
+        <div>
+          <h3>AI trading platform</h3>
+          <p>
+            Day-trading system on a broker API. FastAPI and Pydantic in front;
+            OpenAI and Claude draft and score strategies with structured
+            output; a RAG pipeline (chunking, embeddings, pgvector) grounds the
+            agents in strategy documents. The model never places an order —
+            deterministic Python does, after risk checks. Runs on Hetzner with
+            workers and Postgres, deployed with Terraform and GitHub Actions.
+          </p>
+        </div>
+      </article>
+      <article class="job">
+        <p class="when">2025–26</p>
+        <div>
+          <h3>Runbook author and evaluator agents</h3>
+          <p>
+            Author agent drafts runbooks from incident timelines, alerts, and
+            docs; evaluator agent scores them against live cluster state before
+            a human reviews. FastAPI, Bedrock through LangGraph, pgvector,
+            Langfuse for tracing and evals, MCP servers into the platform CLI
+            and read-only Kubernetes APIs. CI eval harness tracks hallucinated
+            commands as the main metric.
+          </p>
+        </div>
+      </article>
+      <article class="job">
+        <p class="when">2025</p>
+        <div>
+          <h3>Production AI assistant and interfaces</h3>
+          <p>
+            XConf AI assistant on AWS with Bedrock, RAG, Guardrails, and MCP.
+            Plus complex production interfaces built and deployed with agentic
+            coding from my own servers — still running.
+          </p>
+        </div>
+      </article>
+      <article class="job">
+        <p class="when">Ongoing</p>
+        <div>
+          <h3>Lambdas and ops automation</h3>
+          <p>
+            API Gateway-triggered Lambda handlers with validation and
+            structured logging, deployed with Terraform; worker patterns with
+            queues and KEDA scaling; scripts that remove platform toil.
+          </p>
+        </div>
+      </article>
+    </section>
+
+    <section class="detail story">
+      <p class="eyebrow">Go</p>
+      <h2>Event-driven services on AWS</h2>
+      <article class="job">
+        <p class="when">2023</p>
+        <div>
+          <h3>Automotive integration layer</h3>
+          <p>
+            Integration layer for an automotive manufacturer's AWS platform.
+            API Gateway in front; Go Lambdas validate incoming requests and
+            fan out to SQS; consumer Lambdas read the queues and update
+            downstream systems.
+          </p>
+          <p>
+            Built for production: handlers are idempotent because SQS and
+            Lambda retry, failed messages land in dead-letter queues, each
+            function's IAM role covers only the resources it touches, and
+            small Go binaries keep cold starts short. Secrets come from Vault
+            through a separate authentication Lambda we wrote for the frontend.
+          </p>
+        </div>
+      </article>
+    </section>
+
+    <section class="detail story">
+      <p class="eyebrow">Java</p>
+      <h2>Eight years of backend engineering</h2>
+      <article class="job">
+        <p class="when">2009–17</p>
+        <div>
+          <h3>Enterprise backend services · Cognizant</h3>
+          <p>
+            Production Java services for enterprise clients. Concurrency with
+            the executor framework, CompletableFuture, and concurrent
+            collections instead of raw threads; small pure functions with
+            explicit errors; JUnit tests; Maven and Gradle builds that other
+            teams inherited and kept running.
+          </p>
+        </div>
+      </article>
+      <p class="prose">
+        That background is why I can read an application's failure mode, not
+        only the Deployment around it — useful every time an incident sits on
+        the line between platform and app.
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="shell foot">
+      <span>Arun Prakash</span>
+      <a href="/reliability">Next: Reliability →</a>
+    </div>
+  </footer>
+  <script src="/js/faq-data.js" defer></script>
+  <script src="/js/faq.js" defer></script>
+  <script src="/js/chat.js" defer></script>
+</body>
+</html>

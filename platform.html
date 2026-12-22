@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AWS &amp; DevOps — Arun Prakash</title>
+  <meta name="description" content="Nine years AWS on high-profile programmes plus DevOps delivery: CI/CD, GitOps, FinOps, self-service. Azure and GCP production.">
+  <link rel="preconnect" href="https://fonts.bunny.net">
+  <link href="https://fonts.bunny.net/css?family=hanken-grotesk:400,500,600|jetbrains-mono:400,500" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="page-platform">
+  <div class="bg-glow" aria-hidden="true"></div>
+  <header>
+    <div class="shell bar">
+      <a class="brand" href="/">Arun Prakash</a>
+      <nav>
+        <a href="/">Home</a>
+        <a class="active" href="/platform">Cloud &amp; DevOps</a>
+        <a href="/ai-infra">AI</a>
+        <a href="/kubernetes">Kubernetes</a>
+        <a href="/coding">Code</a>
+        <a href="/reliability">Reliability</a>
+        <a href="/about">About</a>
+      </nav>
+      <a class="nav-cta" href="mailto:arunr7787@gmail.com">Get in touch</a>
+    </div>
+  </header>
+
+  <main class="shell page">
+    <p class="eyebrow">AWS · DevOps · Multi-cloud</p>
+    <h1>Cloud platforms and the path to production</h1>
+    <p class="hero-lead">
+      I build AWS and multi-cloud estates that hold up under scrutiny, and
+      I run the DevOps path so teams ship safely — pipelines, GitOps,
+      self-service, FinOps, and security as code.
+    </p>
+
+    <section id="aws" class="detail story">
+      <p class="eyebrow">AWS</p>
+      <h2>~9 years on high-profile programmes</h2>
+      <p class="prose">
+        Multi-account AWS for work that is board-visible: automotive OEM
+        platforms, large enterprise/telecom-shaped delivery, and production
+        AI on ECS. Also about a year of production Azure and GCP alongside.
+      </p>
+      <div class="impact-grid page-grid">
+        <article class="impact">
+          <p class="impact-stat">OEM</p>
+          <h3>Automotive AWS platform</h3>
+          <p>
+            Thoughtworks tech lead (10 people). Multi-account EKS, Karpenter,
+            Vault, IRSA, ALB ingress, Gatekeeper. Zero-downtime migration of
+            ~30 services + RDS; ~$1M/year FinOps.
+          </p>
+        </article>
+        <article class="impact">
+          <p class="impact-stat">Enterprise</p>
+          <h3>Infosys cloud delivery</h3>
+          <p>
+            Cloud architect / DevOps, 2017–22. ECS/EKS, Terragrunt trees,
+            CI/CD, SSM. Solutioning on a ~$50M engagement across automotive
+            and telecom-shaped programmes.
+          </p>
+        </article>
+        <article class="impact">
+          <p class="impact-stat">AI on AWS</p>
+          <h3>XConf assistant path</h3>
+          <p>
+            WAF, CloudFront, VPC, ECS, IAM, Bedrock, RAG, Guardrails, MCP —
+            production AI with the same identity and blast-radius rules.
+          </p>
+        </article>
+      </div>
+      <div class="stack-panels">
+        <div>
+          <h3>AWS surface</h3>
+          <p>VPC, Transit Gateway, Direct Connect, IAM/IRSA, EKS, ECS, RDS, S3, Lambda, API Gateway, SQS, Route53, CloudFront, WAF, CloudWatch, Cost Explorer / CUR / Budgets</p>
+        </div>
+        <div>
+          <h3>Azure (~1 yr prod)</h3>
+          <p>AKS, Azure DevOps Pipelines, Azure AI Foundry on live programmes</p>
+        </div>
+        <div>
+          <h3>GCP (prod)</h3>
+          <p>GKE, Cloud Run, Cloud Storage — enough delivery to move clouds without starting over</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="devops" class="detail story">
+      <p class="eyebrow">DevOps</p>
+      <h2>Delivery systems teams actually use</h2>
+      <p class="prose">
+        DevOps for me is the product path: standard pipelines, GitOps deploys,
+        self-service platforms, and cost/security feedback in the same PR —
+        measured with DORA-style outcomes where it helps.
+      </p>
+      <div class="impact-grid page-grid">
+        <article class="impact">
+          <p class="impact-stat">CI/CD</p>
+          <h3>GitHub Actions + ARC</h3>
+          <p>
+            Reusable workflows: test, Trivy/Checkov, immutable ECR images,
+            OIDC to AWS (no long-lived keys). Self-hosted ARC runners on
+            Kubernetes cut queue time roughly in half on the OEM platform.
+          </p>
+        </article>
+        <article class="impact">
+          <p class="impact-stat">GitOps</p>
+          <h3>Argo CD + Terraform</h3>
+          <p>
+            App deploys via kustomize overlays Argo CD watches; infra via
+            plan-in-PR / apply-on-merge. Terragrunt when account/env trees
+            would otherwise copy-paste themselves to death.
+          </p>
+        </article>
+        <article class="impact">
+          <p class="impact-stat">Platform</p>
+          <h3>Self-service + FinOps</h3>
+          <p>
+            Backstage / Service Catalog, golden Terraform modules, tag
+            enforcement, Kubecost, Infracost in PRs. FinOps that stuck:
+            ~$1M/year after Karpenter, rightsizing, Savings Plans.
+          </p>
+        </article>
+      </div>
+      <p class="prose">
+        Also: trunk-based flow with CODEOWNERS, prod environments with
+        required reviewers, policy-as-code (Gatekeeper, Checkov), Security
+        Champion habits, and DORA instrumentation (e.g. Sleuth) when lead
+        time and change-fail rate need a shared language with leadership.
+      </p>
+    </section>
+
+    <section class="detail story">
+      <p class="eyebrow">Case study</p>
+      <h2>Zero-downtime EKS + RDS migration</h2>
+      <p class="prose">
+        Parallel Terraform platform, dual-run from the same Git, Route53
+        weighted shifts (10 → 50 → 100) watching 5xx/p95, RDS replica
+        promotion, rollback by DNS weight in seconds. Full SLA on a major
+        automotive cutover — the platform that unlocked the FinOps outcome.
+      </p>
+    </section>
+
+    <section class="detail">
+      <h2>Selected delivery</h2>
+      <article class="job">
+        <p class="when">2025–</p>
+        <div>
+          <h3>AI platform engineering and SRE</h3>
+          <p class="where">Thoughtworks · energy sector</p>
+          <p>Production AI platforms on AWS and Azure alongside SRE for a 200+ cluster estate, including the datacenter power-loss incident.</p>
+        </div>
+      </article>
+      <article class="job">
+        <p class="when">Aug 2023–25</p>
+        <div>
+          <h3>Tech lead · Automotive cloud platform</h3>
+          <p class="where">Thoughtworks · Cologne</p>
+          <p>Took over a major platform project. Hands-on across AWS, CI/CD with GitHub Actions and ARC runners, the zero-downtime EKS + RDS migration, and FinOps. Led 10 infra engineers.</p>
+        </div>
+      </article>
+      <article class="job">
+        <p class="when">2023</p>
+        <div>
+          <h3>AWS networking and Go Lambdas</h3>
+          <p class="where">Thoughtworks · automotive</p>
+          <p>Transit Gateway and Direct Connect for hybrid connectivity between on-prem and AWS accounts. Event-driven Go Lambdas for an integration layer.</p>
+        </div>
+      </article>
+      <article class="job">
+        <p class="when">2022</p>
+        <div>
+          <h3>EKS infrastructure in Terraform</h3>
+          <p class="where">Thoughtworks · automotive</p>
+          <p>Built EKS-based AWS infrastructure for production applications, all in Terraform.</p>
+        </div>
+      </article>
+      <article class="job">
+        <p class="when">2017–22</p>
+        <div>
+          <h3>Cloud architect / DevOps</h3>
+          <p class="where">Infosys</p>
+          <p>Multi-year AWS delivery; ~$50M engagement solutioning; ECS/EKS and Terragrunt at scale.</p>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <footer>
+    <div class="shell foot">
+      <span>Arun Prakash</span>
+      <a href="/kubernetes">Next: Kubernetes →</a>
+    </div>
+  </footer>
+  <script src="/js/faq-data.js" defer></script>
+  <script src="/js/faq.js" defer></script>
+  <script src="/js/chat.js" defer></script>
+</body>
+</html>
