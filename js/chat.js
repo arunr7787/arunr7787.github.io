@@ -211,14 +211,13 @@
       .catch(function () {});
   }
 
-  function open(question) {
+  function open() {
     panel.hidden = false;
     launcher.hidden = true;
     state.open = true;
     save();
     start().then(function () {
       if (!busy) render();
-      if (question) ask(question);
       if (window.matchMedia("(min-width: 561px)").matches) input.focus();
     });
   }
@@ -243,13 +242,6 @@
 
   document.addEventListener("keydown", function (ev) {
     if (ev.key === "Escape" && !panel.hidden) close();
-  });
-
-  document.addEventListener("click", function (ev) {
-    var target = ev.target.closest("[data-chat-open], [data-chat-ask]");
-    if (!target) return;
-    ev.preventDefault();
-    open(target.getAttribute("data-chat-ask"));
   });
 
   if (state.open && window.matchMedia("(min-width: 561px)").matches) open();
